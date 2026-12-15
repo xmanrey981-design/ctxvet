@@ -33,19 +33,19 @@ When these files rot or get misconfigured, bad things happen quietly:
 Run directly with `npx` (no installation required):
 
 ```bash
-npx ctxvet
+npx ctxvet-cli
 ```
 
 Or scan a specific directory in strict CI mode:
 
 ```bash
-npx ctxvet check ./path/to/repo --strict
+npx ctxvet-cli check ./path/to/repo --strict
 ```
 
 Generate a SARIF report for GitHub Security / Code Scanning:
 
 ```bash
-npx ctxvet check . --format sarif --output ctxvet.sarif
+npx ctxvet-cli check . --format sarif --output ctxvet.sarif
 ```
 
 ---
@@ -107,7 +107,7 @@ Monorepo nested `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, and `.mcp.json` files are 
 
 ## Built-in Rules
 
-Run `npx ctxvet rules` to view all 15 built-in rules:
+Run `npx ctxvet-cli rules` to view all 15 built-in rules:
 
 | Rule ID | Default | What It Catches |
 | --- | --- | --- |
@@ -134,7 +134,7 @@ Run `npx ctxvet rules` to view all 15 built-in rules:
 Generate a starter `.ctxvet.json` in your repository root:
 
 ```bash
-npx ctxvet init
+npx ctxvet-cli init
 ```
 
 Example `.ctxvet.json`:
@@ -176,7 +176,7 @@ jobs:
         with:
           node-version: 22
       - name: Audit AI & MCP configs
-        run: npx ctxvet check . --format sarif --output ctxvet.sarif --no-binaries
+        run: npx ctxvet-cli check . --format sarif --output ctxvet.sarif --no-binaries
       - name: Upload SARIF to GitHub Security
         if: always()
         uses: github/codeql-action/upload-sarif@v3
@@ -189,7 +189,7 @@ jobs:
 ## Programmatic API
 
 ```js
-import { scanProject, formatTerminal, formatSarif } from "ctxvet";
+import { scanProject, formatTerminal, formatSarif } from "ctxvet-cli";
 
 const report = scanProject({ rootDir: process.cwd() });
 console.log(formatTerminal(report));

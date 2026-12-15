@@ -1,9 +1,10 @@
 {
-  "name": "ctxvet",
+  "name": "ctxvet-cli",
   "version": "0.1.0",
   "description": "Zero-dependency security, drift, and token-budget linter for AI coding agent configs and MCP servers (AGENTS.md, CLAUDE.md, Cursor, Codex, VS Code)",
   "type": "module",
   "bin": {
+    "ctxvet-cli": "./bin/ctxvet.js",
     "ctxvet": "./bin/ctxvet.js"
   },
   "main": "./src/index.js",
