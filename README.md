@@ -30,22 +30,22 @@ When these files rot or get misconfigured, bad things happen quietly:
 
 ## Quick Start
 
-Run directly with `npx` (no installation required):
+Run directly from GitHub with `npx` (no installation or build step required):
 
 ```bash
-npx ctxvet-cli
+npx github:xmanrey981-design/ctxvet
 ```
 
 Or scan a specific directory in strict CI mode:
 
 ```bash
-npx ctxvet-cli check ./path/to/repo --strict
+npx github:xmanrey981-design/ctxvet check ./path/to/repo --strict
 ```
 
 Generate a SARIF report for GitHub Security / Code Scanning:
 
 ```bash
-npx ctxvet-cli check . --format sarif --output ctxvet.sarif
+npx github:xmanrey981-design/ctxvet check . --format sarif --output ctxvet.sarif
 ```
 
 ---
@@ -107,7 +107,7 @@ Monorepo nested `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, and `.mcp.json` files are 
 
 ## Built-in Rules
 
-Run `npx ctxvet-cli rules` to view all 15 built-in rules:
+Run `npx github:xmanrey981-design/ctxvet rules` to view all 15 built-in rules:
 
 | Rule ID | Default | What It Catches |
 | --- | --- | --- |
@@ -134,7 +134,7 @@ Run `npx ctxvet-cli rules` to view all 15 built-in rules:
 Generate a starter `.ctxvet.json` in your repository root:
 
 ```bash
-npx ctxvet-cli init
+npx github:xmanrey981-design/ctxvet init
 ```
 
 Example `.ctxvet.json`:
@@ -176,7 +176,7 @@ jobs:
         with:
           node-version: 22
       - name: Audit AI & MCP configs
-        run: npx ctxvet-cli check . --format sarif --output ctxvet.sarif --no-binaries
+        run: npx github:xmanrey981-design/ctxvet check . --format sarif --output ctxvet.sarif --no-binaries
       - name: Upload SARIF to GitHub Security
         if: always()
         uses: github/codeql-action/upload-sarif@v3
