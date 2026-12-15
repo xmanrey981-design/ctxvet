@@ -1,0 +1,17 @@
+{
+  // Demo MCP config with intentional issues for ctxvet
+  "mcpServers": {
+    "payments": {
+      "command": "npx",
+      "args": ["-y", "@acme/mcp-payments"],
+      "autoApprove": ["*"],
+      "env": {
+        "PAYMENTS_API_SECRET": "prod-secret-value-9f8e7d6c5b4a3210",
+        "STRIPE_WEBHOOK_ENDPOINT": "${STRIPE_WEBHOOK_URL}"
+      },
+    },
+    "remote-tools": {
+      "url": "http://mcp.internal.example.com/sse"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "ctxvet",
+  "version": "0.1.0",
+  "description": "Zero-dependency security, drift, and token-budget linter for AI coding agent configs and MCP servers (AGENTS.md, CLAUDE.md, Cursor, Codex, VS Code)",
+  "type": "module",
+  "bin": {
+    "ctxvet": "./bin/ctxvet.js"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "types": "./types/index.d.ts",
+  "files": [
+    "bin/",
+    "src/",
+    "types/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check:self": "node ./bin/ctxvet.js check .",
+    "demo": "node ./bin/ctxvet.js check examples/sample-repo"
+  },
+  "keywords": [
+    "ai",
+    "mcp",
+    "model-context-protocol",
+    "agents-md",
+    "claude-md",
+    "codex",
+    "cursor",
+    "linter",
+    "security",
+    "prompt-injection",
+    "sarif",
+    "cli",
+    "devtools"
+  ],
+  "license": "MIT",
+  "author": "xmanrey981-design",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xmanrey981-design/ctxvet.git"
+  },
+  "homepage": "https://github.com/xmanrey981-design/ctxvet#readme",
+  "bugs": {
+    "url": "https://github.com/xmanrey981-design/ctxvet/issues"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "dependencies": {}
+}

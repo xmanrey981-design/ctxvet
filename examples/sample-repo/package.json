@@ -1,0 +1,8 @@
+{
+  "name": "sample-demo-app",
+  "private": true,
+  "scripts": {
+    "dev": "node src/server.js",
+    "test": "node --test"
+  }
+}

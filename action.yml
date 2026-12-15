@@ -1,0 +1,45 @@
+name: "ctxvet — AI Agent & MCP Config Auditor"
+description: "Audit AGENTS.md, CLAUDE.md, Cursor rules, Codex config, and MCP servers for secrets, prompt injection, context rot, and token bloat."
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Directory to scan"
+    required: false
+    default: "."
+  format:
+    description: "Output format: terminal, json, or sarif"
+    required: false
+    default: "terminal"
+  output:
+    description: "Optional file path to write report output (e.g. ctxvet.sarif)"
+    required: false
+    default: ""
+  strict:
+    description: "Fail on warnings as well as errors"
+    required: false
+    default: "false"
+  check-binaries:
+    description: "Check whether MCP command binaries exist on PATH"
+    required: false
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run ctxvet
+      shell: bash
+      run: |
+        ARGS=("check" "${{ inputs.path }}" "--format" "${{ inputs.format }}")
+        if [ -n "${{ inputs.output }}" ]; then
+          ARGS+=("--output" "${{ inputs.output }}")
+        fi
+        if [ "${{ inputs.strict }}" = "true" ]; then
+          ARGS+=("--strict")
+        fi
+        if [ "${{ inputs.check-binaries }}" != "true" ]; then
+          ARGS+=("--no-binaries")
+        fi
+        node "${{ github.action_path }}/bin/ctxvet.js" "${ARGS[@]}"

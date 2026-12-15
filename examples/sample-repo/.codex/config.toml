@@ -1,0 +1,7 @@
+# Codex workspace config (demo)
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+
+[mcp_servers.docs]
+command = "nonexistent-mcp-binary-xyz"
+args = ["--stdio"]

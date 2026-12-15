@@ -1,0 +1,17 @@
+{
+  "ignore": [
+    "node_modules",
+    ".git",
+    "dist",
+    "coverage",
+    "examples/sample-repo"
+  ],
+  "disableRules": [],
+  "severityOverrides": {},
+  "tokenBudget": {
+    "fileWarn": 4000,
+    "fileError": 10000,
+    "totalWarn": 16000
+  },
+  "checkBinaries": true
+}
