@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.jpg" alt="ctxvet — Security, Drift & Token Auditor for AI Agents & MCP" width="100%" />
+  <img src="https://raw.githubusercontent.com/xmanrey981-design/ctxvet/main/assets/banner.jpg" alt="ctxvet — Security, Drift & Token Auditor for AI Agents & MCP" width="100%" />
 </p>
 
 # ctxvet
@@ -23,7 +23,7 @@ When these files rot or get misconfigured, bad things happen quietly:
 **`ctxvet` catches all of these in one fast, zero-dependency command—locally or in CI (with native SARIF 2.1.0 output for GitHub Code Scanning).**
 
 <p align="center">
-  <img src="assets/social-card.jpg" alt="ctxvet terminal preview and core features" width="88%" />
+  <img src="https://raw.githubusercontent.com/xmanrey981-design/ctxvet/main/assets/social-card.jpg" alt="ctxvet terminal preview and core features" width="88%" />
 </p>
 
 ---
